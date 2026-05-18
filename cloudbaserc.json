@@ -1,15 +1,15 @@
 {
   "version": "2.0",
-  "envId": "你的环境ID",
+  "envId": "growth-notes-d8g6hbcsp63022766",
   "framework": {
     "name": "static",
     "plugins": {
       "client": {
         "use": "@cloudbase/framework-plugin-website",
         "inputs": {
+          "buildCommand": "exit 0",
           "outputPath": "frontend",
-          "installCommand": "echo skip",
-          "buildCommand": "echo skip"
+          "buildDir": "."
         }
       }
     }
