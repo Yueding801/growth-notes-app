@@ -1,0 +1,21 @@
+{
+  "name": "成长笔记",
+  "short_name": "笔记",
+  "description": "你的个人成长记录与每日打卡 App",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#fdfbf7",
+  "theme_color": "#2d8c4a",
+  "icons": [
+    {
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

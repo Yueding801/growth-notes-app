@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2d8c4a">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/images/icon-192.png">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>管理后台 - 成长笔记</title>
+    <style>
+        /* 管理后台专用补充样式 */
+        .hidden { display: none !important; }
+        .flex-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+        .mood-selector { display: flex; gap: 12px; margin: 8px 0; }
+        .mood-option { cursor: pointer; font-size: 1.5rem; opacity: 0.6; transition: 0.2s; }
+        .mood-option.selected { opacity: 1; transform: scale(1.2); }
+        .upload-area { min-height: 120px; display: flex; align-items: center; justify-content: center; }
+        .login-container { max-width: 400px; margin: 100px auto; padding: 20px; }
+    </style>
+</head>
+<body>
+<!-- 离线提示条 -->
+<div class="offline-banner" style="display:none;">当前为离线模式，部分图片可能无法加载</div>
+
+<!-- 顶部导航 -->
+<nav class="top-nav">
+    <div class="logo">🌱 管理后台</div>
+    <div class="nav-links">
+        <a href="/index.html"><i class="fas fa-home"></i> 首页</a>
+        <a href="/admin.html" class="active"><i class="fas fa-pen"></i> 管理</a>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- 登录区域 -->
+    <div id="login-section" class="login-container">
+        <h2 style="text-align:center; margin-bottom: 24px;">管理员登录</h2>
+        <form id="login-form">
+            <label for="password" style="display:block; margin-bottom:8px;">密码</label>
+            <input type="password" id="password" name="password" placeholder="输入管理员密码" required>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">登 录</button>
+        </form>
+        <p style="text-align:center; margin-top:12px; color:var(--text-secondary); font-size:0.85rem;">
+            仅管理员可访问
+        </p>
+    </div>
+
+    <!-- 后台内容区（登录后显示） -->
+    <div id="admin-section" class="hidden">
+        <h2>写新笔记</h2>
+
+        <!-- 标题、心情、标签 -->
+        <div class="editor-container">
+            <input type="text" id="title" placeholder="笔记标题" required>
+
+            <div class="mood-selector" id="mood-selector">
+                <span>今日心情：</span>
+                <span class="mood-option selected" data-mood="neutral" title="记录">📝</span>
+                <span class="mood-option" data-mood="happy" title="开心">😊</span>
+                <span class="mood-option" data-mood="calm" title="平静">😌</span>
+                <span class="mood-option" data-mood="tired" title="疲惫">😔</span>
+            </div>
+            <input type="hidden" id="mood-select" value="neutral">
+
+            <input type="text" id="tags" placeholder="标签（用逗号分隔，如：阅读, 技术）">
+
+            <!-- 编辑器 -->
+            <textarea id="editor" placeholder="在此撰写 Markdown 内容...支持拖拽或粘贴图片"></textarea>
+
+            <!-- 图片上传区域 -->
+            <div class="upload-area" id="upload-area">
+                <div>
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--primary);"></i>
+                    <p>点击、拖拽或粘贴图片到此处</p>
+                    <input type="file" id="file-input" accept="image/*" style="display:none;">
+                </div>
+            </div>
+
+            <!-- 实时预览 -->
+            <h3>预览</h3>
+            <div class="preview-area" id="preview"></div>
+
+            <div class="flex-row" style="justify-content: flex-end;">
+                <button id="publish-btn" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> 发布文章
+                </button>
+            </div>
+        </div>
+
+        <hr style="margin: 40px 0; border-color: var(--border);">
+
+        <!-- 每日打卡任务管理 -->
+        <h2>每日打卡任务</h2>
+        <p id="current-task" style="color:var(--text-secondary); margin-bottom:12px;"></p>
+        <div class="flex-row">
+            <input type="text" id="task-input" placeholder="例如：阅读 30 分钟" style="flex:2;">
+            <button id="task-publish-btn" class="btn btn-primary">更新任务</button>
+        </div>
+
+        <!-- 退出登录 -->
+        <div style="text-align:right; margin-top:40px;">
+            <button id="logout-btn" class="btn btn-outline">退出登录</button>
+        </div>
+    </div>
+</div>
+
+<!-- CDN 库 -->
+<script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/highlight.min.js"></script>
+<!-- 核心 JS -->
+<script src="/js/admin.js"></script>
+</body>
+</html>
